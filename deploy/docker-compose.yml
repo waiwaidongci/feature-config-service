@@ -1,0 +1,10 @@
+services:
+  feature-config:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    ports:
+      - "8083:8083"
+    environment:
+      FEATURE_CONFIG_HTTP_ADDR: ":8083"
+      FEATURE_CONFIG_ENVIRONMENT: docker
