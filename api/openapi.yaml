@@ -1,0 +1,16 @@
+openapi: 3.0.3
+info:
+  title: Feature Config Service
+  version: 1.0.0
+paths:
+  /healthz: {get: {responses: {'200': {description: healthy}}}}
+  /readyz: {get: {responses: {'200': {description: ready}}}}
+  /metrics: {get: {responses: {'200': {description: metrics}}}}
+  /v1/projects: {post: {summary: Create project}}
+  /v1/environments: {get: {summary: List environments}, post: {summary: Create environment}}
+  /v1/flags: {get: {summary: List flags}, post: {summary: Create flag}}
+  /v1/flags/{id}: {get: {summary: Get flag}}
+  /v1/flags/{id}/versions: {get: {summary: List versions}, post: {summary: Create version}}
+  /v1/flags/{id}/publish: {post: {summary: Publish version}}
+  /v1/flags/{id}/rollback: {post: {summary: Rollback version}}
+  /v1/evaluate: {post: {summary: Evaluate flag}}

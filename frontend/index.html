@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feature Config Console</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">OPERATIONS CONSOLE</p>
+      <h1>Feature Config</h1>
+    </div>
+    <div class="health"><span id="health-dot"></span><span id="health-label">Checking service</span></div>
+  </header>
+  <main class="layout">
+    <section class="panel connection">
+      <label for="api-url">API base URL</label>
+      <div class="inline"><input id="api-url" aria-label="API base URL" /><button id="check" type="button">Check health</button></div>
+      <div class="scope-grid">
+        <input id="scope-project" placeholder="View project ID">
+        <input id="scope-environment" placeholder="View environment ID">
+      </div>
+      <p id="message" class="message">Connect to a running feature-config service.</p>
+    </section>
+    <section class="content-grid">
+      <div class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">CATALOG</p><h2>Environments</h2></div><button id="refresh" class="icon-button" title="Refresh environments" aria-label="Refresh environments" type="button">↻</button></div>
+        <form id="project-form" class="form-grid compact-form">
+          <input name="id" placeholder="New project ID" required>
+          <input name="name" placeholder="Project name" required>
+          <button type="submit">Create project</button>
+        </form>
+        <form id="environment-form" class="form-grid">
+          <input name="id" placeholder="Environment ID" required>
+          <input name="project_id" placeholder="Project ID" required>
+          <input name="name" placeholder="Display name" required>
+          <button type="submit">Add environment</button>
+        </form>
+        <ul id="environments" class="list"></ul>
+      </div>
+      <div class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">FLAGS</p><h2>Feature switches</h2></div><button id="refresh-flags" class="icon-button" title="Refresh flags" aria-label="Refresh flags" type="button">↻</button></div>
+        <form id="flag-form" class="form-grid">
+          <input name="id" placeholder="Flag ID" required>
+          <input name="project_id" placeholder="Project ID" required>
+          <input name="environment_id" placeholder="Environment ID" required>
+          <input name="key" placeholder="Key" required>
+          <select name="type"><option value="boolean">boolean</option><option value="string">string</option><option value="integer">integer</option><option value="json">json</option></select>
+          <input name="default_value" placeholder="Default value" required>
+          <button type="submit">Create flag</button>
+        </form>
+        <ul id="flags" class="list"></ul>
+      </div>
+    </section>
+    <section class="panel evaluate-panel">
+      <div class="panel-heading"><div><p class="eyebrow">LIVE READ</p><h2>Evaluate a flag</h2></div><span class="hint">Uses the service's public evaluation endpoint</span></div>
+      <form id="evaluate-form" class="evaluate-form">
+        <input name="flag_id" placeholder="Flag ID" required>
+        <input name="subject_id" placeholder="Subject ID" required>
+        <input name="tags" placeholder="Tags, e.g. cohort=beta">
+        <button type="submit">Evaluate</button>
+      </form>
+      <pre id="evaluation" class="result">No evaluation yet.</pre>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
